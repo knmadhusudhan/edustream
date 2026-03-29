@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduStream Pro | LMS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div id="auth-overlay" class="auth-screen">
+        <div class="auth-box">
+            <div class="auth-header">
+                <button id="login-tab" class="active" onclick="setAuthMode('login')">Login</button>
+                <button id="signup-tab" onclick="setAuthMode('signup')">Sign Up</button>
+            </div>
+            <form id="auth-form">
+                <h2 id="auth-title">Welcome Back</h2>
+                <div class="input-group" id="name-group">
+                    <label>Full Name</label>
+                    <input type="text" id="user-name" placeholder="Your Name">
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="user-email" required placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Select Role</label>
+                    <select id="user-role">
+                        <option value="student">Student (Learner)</option>
+                        <option value="admin">Admin (Instructor)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary w-100">Enter Portal</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">Edu<span>Stream</span></div>
+            <nav id="sidebar-nav">
+                </nav>
+            <div class="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="slider round"></span>
+                </label>
+                <span>Dark Mode</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="view-title">Dashboard</h1>
+                <div class="user-profile" onclick="showPage('profile-page')">
+                    <span id="nav-user-name">User</span>
+                    <div class="avatar" id="nav-avatar-display"></div>
+                </div>
+            </header>
+
+            <section id="student-dash" class="page active">
+                <div class="stats-bar">
+                    <div class="stat">Points: <b id="xp-display">0 XP</b></div>
+                    <div class="stat">Rank: <b id="rank-display">Beginner</b></div>
+                </div>
+                <div class="course-grid" id="course-list">
+                    </div>
+            </section>
+
+            <section id="admin-dash" class="page">
+                <div class="admin-controls">
+                    <div class="card">
+                        <h3>Upload New Course</h3>
+                        <form id="add-course-form">
+                            <input type="text" id="new-title" placeholder="Course Title" required>
+                            <input type="text" id="new-vid" placeholder="YouTube ID (e.g. dQw4w9WgXcQ)" required>
+                            <textarea id="new-desc" placeholder="Brief description..."></textarea>
+                            <button type="submit" class="btn-success">Publish Now</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="quiz-page" class="page">
+                <div class="quiz-card">
+                    <h2 id="quiz-question">Question Loading...</h2>
+                    <div id="quiz-options" class="options-container"></div>
+                    <div id="quiz-results" class="hidden">
+                        <h3>Quiz Complete!</h3>
+                        <p id="score-text"></p>
+                        <button onclick="showPage('student-dash')" class="btn-primary">Back to Home</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="profile-page" class="page">
+                <div class="profile-card">
+                    <h2>My Achievements</h2>
+                    <div id="certificate-list">
+                        </div>
+                    <button class="btn-outline" onclick="logout()">Logout</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
